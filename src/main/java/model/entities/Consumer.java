@@ -1,6 +1,7 @@
 package model.entities;
 
 import jakarta.persistence.*;
+import model.entities.enums.Gender;
 
 import java.io.Serial;
 import java.io.Serializable;
