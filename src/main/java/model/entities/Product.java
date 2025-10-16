@@ -6,6 +6,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "products")
@@ -21,6 +22,9 @@ public class Product implements Serializable {
     private String description;
     private BigDecimal price;
 
+    @OneToMany
+    private Set<ProductUnit> units;
+
     public Product() {
     }
 
@@ -29,6 +33,14 @@ public class Product implements Serializable {
         this.name = name;
         this.description = description;
         this.price = price;
+    }
+
+    public Product(String id, String name, String description, BigDecimal price, Set<ProductUnit> units) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.units = units;
     }
 
     public String getId() {
@@ -61,6 +73,10 @@ public class Product implements Serializable {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    public Set<ProductUnit> getUnits() {
+        return units;
     }
 
     @Override

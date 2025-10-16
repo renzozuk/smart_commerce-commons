@@ -1,6 +1,6 @@
 package model.dto;
 
-import model.entities.Gender;
+import model.entities.enums.Gender;
 
 import java.util.Date;
 import java.util.Objects;
