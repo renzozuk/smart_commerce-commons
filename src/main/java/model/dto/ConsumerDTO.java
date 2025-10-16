@@ -3,6 +3,7 @@ package model.dto;
 import model.entities.enums.Gender;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 public class ConsumerDTO {
@@ -12,6 +13,7 @@ public class ConsumerDTO {
     private Date dateOfBirth;
     private Gender gender;
     private String countryCode;
+    private List<ViewDTO> views;
 
     public ConsumerDTO() {
     }
@@ -22,6 +24,15 @@ public class ConsumerDTO {
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+    }
+
+    public ConsumerDTO(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<ViewDTO> views) {
+        this.id = id;
+        this.name = name;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.countryCode = countryCode;
+        this.views = views;
     }
 
     public String getId() {
@@ -62,6 +73,10 @@ public class ConsumerDTO {
 
     public void setCountryCode(String countryCode) {
         this.countryCode = countryCode;
+    }
+
+    public List<ViewDTO> getViews() {
+        return views;
     }
 
     @Override

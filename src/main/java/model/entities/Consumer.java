@@ -6,6 +6,7 @@ import model.entities.enums.Gender;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -27,6 +28,9 @@ public class Consumer implements Serializable {
     @Column(length = 2)
     private String countryCode;
 
+    @OneToMany
+    private List<View> views;
+
     public Consumer() {
     }
 
@@ -36,6 +40,15 @@ public class Consumer implements Serializable {
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+    }
+
+    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<View> views) {
+        this.id = id;
+        this.name = name;
+        this.dateOfBirth = dateOfBirth;
+        this.gender = gender;
+        this.countryCode = countryCode;
+        this.views = views;
     }
 
     public String getId() {
@@ -76,6 +89,10 @@ public class Consumer implements Serializable {
 
     public void setCountryCode(String countryCode) {
         this.countryCode = countryCode;
+    }
+
+    public List<View> getViews() {
+        return views;
     }
 
     @Override
