@@ -1,5 +1,6 @@
 package model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serial;
@@ -19,9 +20,12 @@ public class View implements Serializable {
     private String id;
 
     @OneToOne
+    @JoinColumn(name = "product_id", referencedColumnName = "id")
     private Product product;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    @JoinColumn(name = "consumer_id", referencedColumnName = "id")
     private Consumer consumer;
 
     private Instant instant;

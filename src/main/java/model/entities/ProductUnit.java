@@ -1,5 +1,6 @@
 package model.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import model.entities.enums.ProductUnitStatus;
 
@@ -22,6 +23,8 @@ public class ProductUnit implements Serializable {
     private String referenceNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    @JoinColumn(name = "product_id", referencedColumnName = "id")
     private Product product;
     private ProductUnitStatus status;
 

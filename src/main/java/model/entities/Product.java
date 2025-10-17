@@ -22,8 +22,11 @@ public class Product implements Serializable {
     private String description;
     private BigDecimal price;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ProductUnit> units;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<View> views;
 
     public Product() {
     }
@@ -35,12 +38,13 @@ public class Product implements Serializable {
         this.price = price;
     }
 
-    public Product(String id, String name, String description, BigDecimal price, Set<ProductUnit> units) {
+    public Product(String id, String name, String description, BigDecimal price, Set<ProductUnit> units, Set<View> views) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.price = price;
         this.units = units;
+        this.views = views;
     }
 
     public String getId() {
@@ -77,6 +81,10 @@ public class Product implements Serializable {
 
     public Set<ProductUnit> getUnits() {
         return units;
+    }
+
+    public Set<View> getViews() {
+        return views;
     }
 
     @Override

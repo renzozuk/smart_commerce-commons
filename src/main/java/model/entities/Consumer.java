@@ -28,7 +28,7 @@ public class Consumer implements Serializable {
     @Column(length = 2)
     private String countryCode;
 
-    @OneToMany
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<View> views;
 
     public Consumer() {
