@@ -7,6 +7,7 @@ import model.entities.enums.ProductUnitStatus;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "product_units")
@@ -26,6 +27,11 @@ public class ProductUnit implements Serializable {
     @JsonIgnore
     @JoinColumn(name = "product_id", referencedColumnName = "id")
     private Product product;
+
+    @ManyToMany(mappedBy = "units")
+    @JsonIgnore
+    private Set<Purchase> purchases;
+
     private ProductUnitStatus status;
 
     public ProductUnit() {
