@@ -32,11 +32,23 @@ public class ModelMapperConfig {
         modelMapper.createTypeMap(ProductUnitDTO.class, ProductUnit.class)
                 .addMapping(ProductUnitDTO::getId, ProductUnit::setId);
 
-        modelMapper.createTypeMap(Purchase.class, PurchaseDTO.class)
-                .addMapping(Purchase::getId, PurchaseDTO::setId);
+        modelMapper.createTypeMap(Purchase.class, PurchaseResponse.class)
+                .addMapping(Purchase::getId, PurchaseResponse::setId);
 
-        modelMapper.createTypeMap(PurchaseDTO.class, Purchase.class)
-                .addMapping(PurchaseDTO::getId, Purchase::setId);
+        modelMapper.createTypeMap(PurchasePostRequest.class, Purchase.class)
+                .addMapping(PurchasePostRequest::getId, Purchase::setId);
+
+        modelMapper.createTypeMap(PurchaseUpdateRequest.class, Purchase.class)
+                .addMapping(PurchaseUpdateRequest::getId, Purchase::setId);
+
+        modelMapper.createTypeMap(Return.class, ReturnResponse.class)
+                .addMapping(Return::getId, ReturnResponse::setId);
+
+        modelMapper.createTypeMap(ReturnPostRequest.class, Return.class)
+                .addMapping(ReturnPostRequest::getId, Return::setId);
+
+        modelMapper.createTypeMap(ReturnUpdateRequest.class, Return.class)
+                .addMapping(ReturnUpdateRequest::getId, Return::setId);
 
         modelMapper.createTypeMap(View.class, ViewDTO.class)
                 .addMapping(View::getId, ViewDTO::setId);
