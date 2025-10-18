@@ -1,9 +1,7 @@
 package model.dto;
 
-import model.entities.ProductUnit;
-import model.entities.View;
-
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -13,8 +11,8 @@ public class ProductDTO {
     private String name;
     private String description;
     private BigDecimal price;
-    private Set<ProductUnit> units;
-    private Set<View> views;
+    private Set<ProductUnitDTO> units;
+    private Set<ViewDTO> views;
 
     public ProductDTO() {
     }
@@ -24,9 +22,11 @@ public class ProductDTO {
         this.name = name;
         this.description = description;
         this.price = price;
+        this.units = new HashSet<>();
+        this.views = new HashSet<>();
     }
 
-    public ProductDTO(String id, String name, String description, BigDecimal price, Set<ProductUnit> units, Set<View> views) {
+    public ProductDTO(String id, String name, String description, BigDecimal price, Set<ProductUnitDTO> units, Set<ViewDTO> views) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -67,11 +67,11 @@ public class ProductDTO {
         this.price = price;
     }
 
-    public Set<ProductUnit> getUnits() {
+    public Set<ProductUnitDTO> getUnits() {
         return units;
     }
 
-    public Set<View> getViews() {
+    public Set<ViewDTO> getViews() {
         return views;
     }
 
