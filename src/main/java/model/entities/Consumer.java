@@ -5,6 +5,7 @@ import model.entities.enums.Gender;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -29,6 +30,12 @@ public class Consumer implements Serializable {
     private String countryCode;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Purchase> purchases;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Return> returns;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private List<View> views;
 
     public Consumer() {
@@ -40,14 +47,19 @@ public class Consumer implements Serializable {
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+        this.purchases = new ArrayList<>();
+        this.returns = new ArrayList<>();
+        this.views = new ArrayList<>();
     }
 
-    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<View> views) {
+    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<Purchase> purchases, List<Return> returns, List<View> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+        this.purchases = purchases;
+        this.returns = returns;
         this.views = views;
     }
 
@@ -89,6 +101,14 @@ public class Consumer implements Serializable {
 
     public void setCountryCode(String countryCode) {
         this.countryCode = countryCode;
+    }
+
+    public List<Purchase> getPurchases() {
+        return purchases;
+    }
+
+    public List<Return> getReturns() {
+        return returns;
     }
 
     public List<View> getViews() {
