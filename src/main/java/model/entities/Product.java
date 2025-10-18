@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -36,6 +37,8 @@ public class Product implements Serializable {
         this.name = name;
         this.description = description;
         this.price = price;
+        this.units = new HashSet<>();
+        this.views = new HashSet<>();
     }
 
     public Product(String id, String name, String description, BigDecimal price, Set<ProductUnit> units, Set<View> views) {
