@@ -20,6 +20,10 @@ public class Purchase implements Serializable {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    @ManyToOne
+    @JsonIgnore
+    private Consumer consumer;
+
     @ManyToMany
     @JsonIgnore
     @JoinTable(name = "purchases_units",
@@ -33,13 +37,15 @@ public class Purchase implements Serializable {
     public Purchase() {
     }
 
-    public Purchase(String id, Instant instant) {
+    public Purchase(String id, Consumer consumer, Instant instant) {
         this.id = id;
+        this.consumer = consumer;
         this.instant = instant;
     }
 
-    public Purchase(String id, Set<ProductUnit> units, Instant instant) {
+    public Purchase(String id, Consumer consumer, Set<ProductUnit> units, Instant instant) {
         this.id = id;
+        this.consumer = consumer;
         this.units = units;
         this.instant = instant;
     }
@@ -52,8 +58,20 @@ public class Purchase implements Serializable {
         this.id = id;
     }
 
+    public Consumer getConsumer() {
+        return consumer;
+    }
+
+    public void setConsumer(Consumer consumer) {
+        this.consumer = consumer;
+    }
+
     public Set<ProductUnit> getUnits() {
         return units;
+    }
+
+    public void setUnits(Set<ProductUnit> units) {
+        this.units = units;
     }
 
     public Instant getInstant() {
