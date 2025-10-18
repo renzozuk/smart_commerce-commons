@@ -8,16 +8,14 @@ public class ProductUnitDTO {
 
     private String id;
     private String referenceNumber;
-    private ProductDTO product;
     private ProductUnitStatus status;
 
     public ProductUnitDTO() {
     }
 
-    public ProductUnitDTO(String id, String referenceNumber, ProductDTO product, ProductUnitStatus status) {
+    public ProductUnitDTO(String id, String referenceNumber, ProductUnitStatus status) {
         this.id = id;
         this.referenceNumber = referenceNumber;
-        this.product = product;
         this.status = status;
     }
 
@@ -35,14 +33,6 @@ public class ProductUnitDTO {
 
     public void setReferenceNumber(String referenceNumber) {
         this.referenceNumber = referenceNumber;
-    }
-
-    public ProductDTO getProduct() {
-        return product;
-    }
-
-    public void setProduct(ProductDTO product) {
-        this.product = product;
     }
 
     public ProductUnitStatus getStatus() {
