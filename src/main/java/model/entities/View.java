@@ -19,7 +19,8 @@ public class View implements Serializable {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @OneToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "product_id", referencedColumnName = "id")
     private Product product;
 

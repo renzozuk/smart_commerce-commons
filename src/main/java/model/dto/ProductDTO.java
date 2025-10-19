@@ -71,8 +71,16 @@ public class ProductDTO {
         return units;
     }
 
+    public void setUnits(Set<ProductUnitDTO> units) {
+        this.units = units;
+    }
+
     public Set<ViewDTO> getViews() {
         return views;
+    }
+
+    public void setViews(Set<ViewDTO> views) {
+        this.views = views;
     }
 
     @Override

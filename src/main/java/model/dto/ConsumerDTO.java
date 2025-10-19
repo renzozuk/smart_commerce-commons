@@ -2,9 +2,7 @@ package model.dto;
 
 import model.entities.enums.Gender;
 
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class ConsumerDTO {
 
@@ -13,7 +11,10 @@ public class ConsumerDTO {
     private Date dateOfBirth;
     private Gender gender;
     private String countryCode;
-    private List<ViewDTO> views;
+
+    private Set<PurchaseResponse> purchases;
+    private Set<ReturnResponse> returns;
+    private Set<ViewDTO> views;
 
     public ConsumerDTO() {
     }
@@ -24,14 +25,19 @@ public class ConsumerDTO {
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+        this.purchases = new HashSet<>();
+        this.returns = new HashSet<>();
+        this.views = new HashSet<>();
     }
 
-    public ConsumerDTO(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<ViewDTO> views) {
+    public ConsumerDTO(String id, String name, Date dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
+        this.purchases = purchases;
+        this.returns = returns;
         this.views = views;
     }
 
@@ -75,8 +81,28 @@ public class ConsumerDTO {
         this.countryCode = countryCode;
     }
 
-    public List<ViewDTO> getViews() {
+    public Set<PurchaseResponse> getPurchases() {
+        return purchases;
+    }
+
+    public void setPurchases(Set<PurchaseResponse> purchases) {
+        this.purchases = purchases;
+    }
+
+    public Set<ReturnResponse> getReturns() {
+        return returns;
+    }
+
+    public void setReturns(Set<ReturnResponse> returns) {
+        this.returns = returns;
+    }
+
+    public Set<ViewDTO> getViews() {
         return views;
+    }
+
+    public void setViews(Set<ViewDTO> views) {
+        this.views = views;
     }
 
     @Override

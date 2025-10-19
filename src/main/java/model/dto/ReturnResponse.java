@@ -7,6 +7,7 @@ import java.util.Set;
 public class ReturnResponse {
 
     private String id;
+    private String consumerId;
     private Set<ProductUnitDTO> units;
     private String reason;
     private Instant instant;
@@ -14,15 +15,17 @@ public class ReturnResponse {
     public ReturnResponse() {
     }
 
-    public ReturnResponse(String id, String reason, Instant instant) {
+    public ReturnResponse(String id, String consumerId, String reason, Instant instant) {
         this.id = id;
+        this.consumerId = consumerId;
         this.units = new HashSet<>();
         this.reason = reason;
         this.instant = instant;
     }
 
-    public ReturnResponse(String id, Set<ProductUnitDTO> units, String reason, Instant instant) {
+    public ReturnResponse(String id, String consumerId, Set<ProductUnitDTO> units, String reason, Instant instant) {
         this.id = id;
+        this.consumerId = consumerId;
         this.units = units;
         this.reason = reason;
         this.instant = instant;
@@ -34,6 +37,14 @@ public class ReturnResponse {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getConsumerId() {
+        return consumerId;
+    }
+
+    public void setConsumerId(String consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Set<ProductUnitDTO> getUnits() {

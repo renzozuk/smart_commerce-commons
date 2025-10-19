@@ -1,18 +1,24 @@
 package model.dto;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import java.time.Instant;
 import java.util.Objects;
 
 public class ViewDTO {
 
     private String id;
+    private String productId;
+    private String consumerId;
     private Instant instant;
 
     public ViewDTO() {
     }
 
-    public ViewDTO(String id, Instant instant) {
+    public ViewDTO(String id, String productId, String consumerId, Instant instant) {
         this.id = id;
+        this.productId = productId;
+        this.consumerId = consumerId;
         this.instant = instant;
     }
 
@@ -22,6 +28,22 @@ public class ViewDTO {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
+
+    public String getConsumerId() {
+        return consumerId;
+    }
+
+    public void setConsumerId(String consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Instant getInstant() {

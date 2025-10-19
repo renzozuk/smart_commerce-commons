@@ -20,8 +20,9 @@ public class Return implements Serializable {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnore
+    @JoinColumn(name = "consumer_id", referencedColumnName = "id")
     private Consumer consumer;
 
     @ManyToMany

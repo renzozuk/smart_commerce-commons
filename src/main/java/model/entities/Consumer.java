@@ -5,10 +5,7 @@ import model.entities.enums.Gender;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Entity
 @Table(name = "consumers")
@@ -29,14 +26,14 @@ public class Consumer implements Serializable {
     @Column(length = 2)
     private String countryCode;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Purchase> purchases;
+    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL)
+    private Set<Purchase> purchases;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Return> returns;
+    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL)
+    private Set<Return> returns;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<View> views;
+    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<View> views;
 
     public Consumer() {
     }
@@ -47,12 +44,12 @@ public class Consumer implements Serializable {
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
-        this.purchases = new ArrayList<>();
-        this.returns = new ArrayList<>();
-        this.views = new ArrayList<>();
+        this.purchases = new HashSet<>();
+        this.returns = new HashSet<>();
+        this.views = new HashSet<>();
     }
 
-    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, List<Purchase> purchases, List<Return> returns, List<View> views) {
+    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, Set<Purchase> purchases, Set<Return> returns, Set<View> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -103,15 +100,15 @@ public class Consumer implements Serializable {
         this.countryCode = countryCode;
     }
 
-    public List<Purchase> getPurchases() {
+    public Set<Purchase> getPurchases() {
         return purchases;
     }
 
-    public List<Return> getReturns() {
+    public Set<Return> getReturns() {
         return returns;
     }
 
-    public List<View> getViews() {
+    public Set<View> getViews() {
         return views;
     }
 
