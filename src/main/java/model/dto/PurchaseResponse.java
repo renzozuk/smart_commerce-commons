@@ -49,6 +49,10 @@ public class PurchaseResponse {
         return units;
     }
 
+    public void setUnits(Set<ProductUnitDTO> units) {
+        this.units = units;
+    }
+
     public Instant getInstant() {
         return instant;
     }

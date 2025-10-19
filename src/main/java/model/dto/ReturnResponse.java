@@ -51,6 +51,10 @@ public class ReturnResponse {
         return units;
     }
 
+    public void setUnits(Set<ProductUnitDTO> units) {
+        this.units = units;
+    }
+
     public String getReason() {
         return reason;
     }
