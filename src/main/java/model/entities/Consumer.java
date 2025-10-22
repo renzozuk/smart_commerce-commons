@@ -1,13 +1,14 @@
 package model.entities;
 
 import jakarta.persistence.*;
+import org.springframework.data.relational.core.mapping.Table;
 import model.entities.enums.Gender;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.*;
 
-@Entity
 @Table(name = "consumers")
 public class Consumer implements Serializable {
 
@@ -15,49 +16,21 @@ public class Consumer implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
     private String name;
-    private Date dateOfBirth;
-
-    @Enumerated(EnumType.STRING)
+    private LocalDate dateOfBirth;
     private Gender gender;
-
-    @Column(length = 2)
     private String countryCode;
-
-    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL)
-    private Set<Purchase> purchases;
-
-    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL)
-    private Set<Return> returns;
-
-    @OneToMany(mappedBy = "consumer", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<View> views;
 
     public Consumer() {
     }
 
-    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode) {
+    public Consumer(String id, String name, LocalDate dateOfBirth, Gender gender, String countryCode) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.gender = gender;
         this.countryCode = countryCode;
-        this.purchases = new HashSet<>();
-        this.returns = new HashSet<>();
-        this.views = new HashSet<>();
-    }
-
-    public Consumer(String id, String name, Date dateOfBirth, Gender gender, String countryCode, Set<Purchase> purchases, Set<Return> returns, Set<View> views) {
-        this.id = id;
-        this.name = name;
-        this.dateOfBirth = dateOfBirth;
-        this.gender = gender;
-        this.countryCode = countryCode;
-        this.purchases = purchases;
-        this.returns = returns;
-        this.views = views;
     }
 
     public String getId() {
@@ -76,11 +49,11 @@ public class Consumer implements Serializable {
         this.name = name;
     }
 
-    public Date getDateOfBirth() {
+    public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
 
-    public void setDateOfBirth(Date dateOfBirth) {
+    public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
@@ -98,18 +71,6 @@ public class Consumer implements Serializable {
 
     public void setCountryCode(String countryCode) {
         this.countryCode = countryCode;
-    }
-
-    public Set<Purchase> getPurchases() {
-        return purchases;
-    }
-
-    public Set<Return> getReturns() {
-        return returns;
-    }
-
-    public Set<View> getViews() {
-        return views;
     }
 
     @Override

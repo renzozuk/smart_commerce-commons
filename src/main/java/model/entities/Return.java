@@ -1,7 +1,10 @@
 package model.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.MappedCollection;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -9,7 +12,6 @@ import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity
 @Table(name = "returns")
 public class Return implements Serializable {
 
@@ -17,20 +19,14 @@ public class Return implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnore
-    @JoinColumn(name = "consumer_id", referencedColumnName = "id")
-    private Consumer consumer;
+    @Column("consumer_id")
+    private String consumerId;
 
-    @ManyToMany
+    @MappedCollection(idColumn = "return_id", keyColumn = "unit_id")
     @JsonIgnore
-    @JoinTable(name = "returns_units",
-            joinColumns = @JoinColumn(name = "return_id"),
-            inverseJoinColumns = @JoinColumn(name = "unit_id")
-    )
+    @org.springframework.data.annotation.Transient
     private Set<ProductUnit> units;
 
     private String reason;
@@ -39,17 +35,17 @@ public class Return implements Serializable {
     public Return() {
     }
 
-    public Return(String id, Consumer consumer, String reason, Instant instant) {
+    public Return(String id, String consumerId, String reason, Instant instant) {
         this.id = id;
-        this.consumer = consumer;
+        this.consumerId = consumerId;
         this.units = new HashSet<>();
         this.reason = reason;
         this.instant = instant;
     }
 
-    public Return(String id, Consumer consumer, Set<ProductUnit> units, String reason, Instant instant) {
+    public Return(String id, String consumerId, Set<ProductUnit> units, String reason, Instant instant) {
         this.id = id;
-        this.consumer = consumer;
+        this.consumerId = consumerId;
         this.units = units;
         this.reason = reason;
         this.instant = instant;
@@ -63,12 +59,12 @@ public class Return implements Serializable {
         this.id = id;
     }
 
-    public Consumer getConsumer() {
-        return consumer;
+    public String getConsumerId() {
+        return consumerId;
     }
 
-    public void setConsumer(Consumer consumer) {
-        this.consumer = consumer;
+    public void setConsumerId(String consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Set<ProductUnit> getUnits() {

@@ -1,15 +1,13 @@
 package model.entities;
 
 import jakarta.persistence.*;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 
-@Entity
 @Table(name = "products")
 public class Product implements Serializable {
 
@@ -23,12 +21,6 @@ public class Product implements Serializable {
     private String description;
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<ProductUnit> units;
-
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<View> views;
-
     public Product() {
     }
 
@@ -37,18 +29,8 @@ public class Product implements Serializable {
         this.name = name;
         this.description = description;
         this.price = price;
-        this.units = new HashSet<>();
-        this.views = new HashSet<>();
     }
 
-    public Product(String id, String name, String description, BigDecimal price, Set<ProductUnit> units, Set<View> views) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.units = units;
-        this.views = views;
-    }
 
     public String getId() {
         return id;
@@ -80,14 +62,6 @@ public class Product implements Serializable {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public Set<ProductUnit> getUnits() {
-        return units;
-    }
-
-    public Set<View> getViews() {
-        return views;
     }
 
     @Override

@@ -1,14 +1,14 @@
 package model.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import jakarta.persistence.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.Objects;
 
-@Entity
 @Table(name = "views")
 public class View implements Serializable {
 
@@ -16,28 +16,23 @@ public class View implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnore
-    @JoinColumn(name = "product_id", referencedColumnName = "id")
-    private Product product;
+    @Column("product_id")
+    private String productId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnore
-    @JoinColumn(name = "consumer_id", referencedColumnName = "id")
-    private Consumer consumer;
+    @Column("consumer_id")
+    private String consumerId;
 
     private Instant instant;
 
     public View() {
     }
 
-    public View(String id, Product product, Consumer consumer, Instant instant) {
+    public View(String id, String productId, String consumerId, Instant instant) {
         this.id = id;
-        this.product = product;
-        this.consumer = consumer;
+        this.productId = productId;
+        this.consumerId = consumerId;
         this.instant = instant;
     }
 
@@ -49,20 +44,20 @@ public class View implements Serializable {
         this.id = id;
     }
 
-    public Product getProduct() {
-        return product;
+    public String getProductId() {
+        return productId;
     }
 
-    public void setProduct(Product product) {
-        this.product = product;
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
-    public Consumer getConsumer() {
-        return consumer;
+    public String getConsumerId() {
+        return consumerId;
     }
 
-    public void setConsumer(Consumer consumer) {
-        this.consumer = consumer;
+    public void setConsumerId(String consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Instant getInstant() {

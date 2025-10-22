@@ -3,13 +3,13 @@ package model.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import model.entities.enums.ProductUnitStatus;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Set;
 
-@Entity
 @Table(name = "product_units")
 public class ProductUnit implements Serializable {
 

@@ -2,13 +2,14 @@ package model.dto;
 
 import model.entities.enums.Gender;
 
+import java.time.LocalDate;
 import java.util.*;
 
 public class ConsumerDTO {
 
     private String id;
     private String name;
-    private Date dateOfBirth;
+    private LocalDate dateOfBirth;
     private Gender gender;
     private String countryCode;
 
@@ -19,7 +20,7 @@ public class ConsumerDTO {
     public ConsumerDTO() {
     }
 
-    public ConsumerDTO(String id, String name, Date dateOfBirth, Gender gender, String countryCode) {
+    public ConsumerDTO(String id, String name, LocalDate dateOfBirth, Gender gender, String countryCode) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -30,7 +31,7 @@ public class ConsumerDTO {
         this.views = new HashSet<>();
     }
 
-    public ConsumerDTO(String id, String name, Date dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
+    public ConsumerDTO(String id, String name, LocalDate dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -57,11 +58,11 @@ public class ConsumerDTO {
         this.name = name;
     }
 
-    public Date getDateOfBirth() {
+    public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
 
-    public void setDateOfBirth(Date dateOfBirth) {
+    public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
