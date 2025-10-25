@@ -1,28 +1,30 @@
 package model.dto;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 public class ReturnUpdateRequest {
 
-    private String id;
+    private UUID id;
     private String reason;
-    private Instant instant;
+    private LocalDateTime instant;
 
     public ReturnUpdateRequest() {
     }
 
-    public ReturnUpdateRequest(String id, String reason, Instant instant) {
+    public ReturnUpdateRequest(UUID id, String reason, LocalDateTime instant) {
         this.id = id;
         this.reason = reason;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -34,11 +36,11 @@ public class ReturnUpdateRequest {
         this.reason = reason;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

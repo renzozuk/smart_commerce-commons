@@ -1,56 +1,55 @@
 package model.dto;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 public class ViewDTO {
 
-    private String id;
-    private String productId;
-    private String consumerId;
-    private Instant instant;
+    private UUID id;
+    private ProductDTO product;
+    private ConsumerDTO consumer;
+    private LocalDateTime instant;
 
     public ViewDTO() {
     }
 
-    public ViewDTO(String id, String productId, String consumerId, Instant instant) {
+    public ViewDTO(UUID id, ProductDTO product, ConsumerDTO consumer, LocalDateTime instant) {
         this.id = id;
-        this.productId = productId;
-        this.consumerId = consumerId;
+        this.product = product;
+        this.consumer = consumer;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getProductId() {
-        return productId;
+    public ProductDTO getProduct() {
+        return product;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
+    public void setProduct(ProductDTO product) {
+        this.product = product;
     }
 
-    public String getConsumerId() {
-        return consumerId;
+    public ConsumerDTO getConsumer() {
+        return consumer;
     }
 
-    public void setConsumerId(String consumerId) {
-        this.consumerId = consumerId;
+    public void setConsumer(ConsumerDTO consumer) {
+        this.consumer = consumer;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

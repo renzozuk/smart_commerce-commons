@@ -1,29 +1,23 @@
 package model.dto;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class ReturnResponse {
 
-    private String id;
-    private String consumerId;
-    private Set<ProductUnitDTO> units;
+    private UUID id;
+    private UUID consumerId;
+    private Set<ProductUnitDTO> units = new HashSet<>();
     private String reason;
-    private Instant instant;
+    private LocalDateTime instant;
 
     public ReturnResponse() {
     }
 
-    public ReturnResponse(String id, String consumerId, String reason, Instant instant) {
-        this.id = id;
-        this.consumerId = consumerId;
-        this.units = new HashSet<>();
-        this.reason = reason;
-        this.instant = instant;
-    }
-
-    public ReturnResponse(String id, String consumerId, Set<ProductUnitDTO> units, String reason, Instant instant) {
+    public ReturnResponse(UUID id, UUID consumerId, Set<ProductUnitDTO> units, String reason, LocalDateTime instant) {
         this.id = id;
         this.consumerId = consumerId;
         this.units = units;
@@ -31,19 +25,19 @@ public class ReturnResponse {
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getConsumerId() {
+    public UUID getConsumerId() {
         return consumerId;
     }
 
-    public void setConsumerId(String consumerId) {
+    public void setConsumerId(UUID consumerId) {
         this.consumerId = consumerId;
     }
 
@@ -63,11 +57,23 @@ public class ReturnResponse {
         this.reason = reason;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ReturnResponse that)) return false;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

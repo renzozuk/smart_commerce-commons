@@ -7,7 +7,7 @@ import java.util.*;
 
 public class ConsumerDTO {
 
-    private String id;
+    private UUID id;
     private String name;
     private LocalDate dateOfBirth;
     private Gender gender;
@@ -20,7 +20,7 @@ public class ConsumerDTO {
     public ConsumerDTO() {
     }
 
-    public ConsumerDTO(String id, String name, LocalDate dateOfBirth, Gender gender, String countryCode) {
+    public ConsumerDTO(UUID id, String name, LocalDate dateOfBirth, Gender gender, String countryCode) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -31,7 +31,7 @@ public class ConsumerDTO {
         this.views = new HashSet<>();
     }
 
-    public ConsumerDTO(String id, String name, LocalDate dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
+    public ConsumerDTO(UUID id, String name, LocalDate dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -42,11 +42,11 @@ public class ConsumerDTO {
         this.views = views;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 

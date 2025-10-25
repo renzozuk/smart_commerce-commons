@@ -1,48 +1,47 @@
 package model.dto;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class PurchasePostRequest {
 
-    private String id;
-    private Set<String> unitsIds;
-    private Instant instant;
+    private UUID id;
+    private Set<UUID> unitsIds = new HashSet<>();
+    private LocalDateTime instant;
 
     public PurchasePostRequest() {
     }
 
-    public PurchasePostRequest(String id, Instant instant) {
-        this.id = id;
-        this.unitsIds = new HashSet<>();
-        this.instant = instant;
-    }
-
-    public PurchasePostRequest(String id, Set<String> unitsIds, Instant instant) {
+    public PurchasePostRequest(UUID id, Set<UUID> unitsIds, LocalDateTime instant) {
         this.id = id;
         this.unitsIds = unitsIds;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public Set<String> getUnitsIds() {
+    public Set<UUID> getUnitsIds() {
         return unitsIds;
     }
 
-    public Instant getInstant() {
+    public void setUnitsIds(Set<UUID> unitsIds) {
+        this.unitsIds = unitsIds;
+    }
+
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

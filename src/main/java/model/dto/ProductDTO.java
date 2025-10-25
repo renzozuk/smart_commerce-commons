@@ -4,10 +4,11 @@ import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class ProductDTO {
 
-    private String id;
+    private UUID id;
     private String name;
     private String description;
     private BigDecimal price;
@@ -17,7 +18,7 @@ public class ProductDTO {
     public ProductDTO() {
     }
 
-    public ProductDTO(String id, String name, String description, BigDecimal price) {
+    public ProductDTO(UUID id, String name, String description, BigDecimal price) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -26,7 +27,7 @@ public class ProductDTO {
         this.views = new HashSet<>();
     }
 
-    public ProductDTO(String id, String name, String description, BigDecimal price, Set<ProductUnitDTO> units, Set<ViewDTO> views) {
+    public ProductDTO(UUID id, String name, String description, BigDecimal price, Set<ProductUnitDTO> units, Set<ViewDTO> views) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -35,11 +36,11 @@ public class ProductDTO {
         this.views = views;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 

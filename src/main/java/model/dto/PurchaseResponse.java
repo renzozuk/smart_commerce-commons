@@ -1,48 +1,45 @@
 package model.dto;
 
+import model.entities.Consumer;
+
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class PurchaseResponse {
 
-    private String id;
-    private String consumerId;
-    private Set<ProductUnitDTO> units;
-    private Instant instant;
+    private UUID id;
+    private Consumer consumer;
+    private Set<ProductUnitDTO> units = new HashSet<>();
+    private LocalDateTime instant;
 
     public PurchaseResponse() {
     }
 
-    public PurchaseResponse(String id, String consumerId, Instant instant) {
+    public PurchaseResponse(UUID id, Consumer consumer, Set<ProductUnitDTO> units, LocalDateTime instant) {
         this.id = id;
-        this.consumerId = consumerId;
-        this.units = new HashSet<>();
-        this.instant = instant;
-    }
-
-    public PurchaseResponse(String id, String consumerId, Set<ProductUnitDTO> units, Instant instant) {
-        this.id = id;
-        this.consumerId = consumerId;
+        this.consumer = consumer;
         this.units = units;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getConsumerId() {
-        return consumerId;
+    public Consumer getConsumer() {
+        return consumer;
     }
 
-    public void setConsumerId(String consumerId) {
-        this.consumerId = consumerId;
+    public void setConsumer(Consumer consumer) {
+        this.consumer = consumer;
     }
 
     public Set<ProductUnitDTO> getUnits() {
@@ -53,11 +50,11 @@ public class PurchaseResponse {
         this.units = units;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

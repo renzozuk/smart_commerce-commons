@@ -1,34 +1,35 @@
 package model.dto;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 public class PurchaseUpdateRequest {
 
-    private String id;
-    private Instant instant;
+    private UUID id;
+    private LocalDateTime instant;
 
     public PurchaseUpdateRequest() {
     }
 
-    public PurchaseUpdateRequest(String id, Instant instant) {
+    public PurchaseUpdateRequest(UUID id, LocalDateTime instant) {
         this.id = id;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

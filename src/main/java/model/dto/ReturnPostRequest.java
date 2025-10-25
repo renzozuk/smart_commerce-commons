@@ -1,44 +1,43 @@
 package model.dto;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class ReturnPostRequest {
 
-    private String id;
-    private Set<String> unitsIds;
+    private UUID id;
+    private Set<UUID> unitsIds;
     private String reason;
-    private Instant instant;
+    private LocalDateTime instant;
 
     public ReturnPostRequest() {
     }
 
-    public ReturnPostRequest(String id, String reason, Instant instant) {
-        this.id = id;
-        this.unitsIds = new HashSet<>();
-        this.reason = reason;
-        this.instant = instant;
-    }
-
-    public ReturnPostRequest(String id, Set<String> unitsIds, String reason, Instant instant) {
+    public ReturnPostRequest(UUID id, Set<UUID> unitsIds, String reason, LocalDateTime instant) {
         this.id = id;
         this.unitsIds = unitsIds;
         this.reason = reason;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public Set<String> getUnitsIds() {
+    public Set<UUID> getUnitsIds() {
         return unitsIds;
+    }
+
+    public void setUnitsIds(Set<UUID> unitsIds) {
+        this.unitsIds = unitsIds;
     }
 
     public String getReason() {
@@ -49,11 +48,11 @@ public class ReturnPostRequest {
         this.reason = reason;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

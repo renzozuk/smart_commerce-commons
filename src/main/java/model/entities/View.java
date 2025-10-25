@@ -1,13 +1,15 @@
 package model.entities;
 
-import jakarta.persistence.Id;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.UUID;
 
 @Table(name = "views")
 public class View implements Serializable {
@@ -16,55 +18,79 @@ public class View implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    private String id;
+    private UUID id;
+
+    @Transient
+    private Product product;
 
     @Column("product_id")
-    private String productId;
+    private UUID productId;
+
+    @Transient
+    private Consumer consumer;
 
     @Column("consumer_id")
-    private String consumerId;
+    private UUID consumerId;
 
-    private Instant instant;
+    private LocalDateTime instant;
 
     public View() {
     }
 
-    public View(String id, String productId, String consumerId, Instant instant) {
+    public View(UUID id, Product product, UUID productId, Consumer consumer, UUID consumerId, LocalDateTime instant) {
         this.id = id;
+        this.product = product;
         this.productId = productId;
+        this.consumer = consumer;
         this.consumerId = consumerId;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getProductId() {
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public UUID getProductId() {
         return productId;
     }
 
-    public void setProductId(String productId) {
+    public void setProductId(UUID productId) {
         this.productId = productId;
     }
 
-    public String getConsumerId() {
+    public Consumer getConsumer() {
+        return consumer;
+    }
+
+    public void setConsumer(Consumer consumer) {
+        this.consumer = consumer;
+    }
+
+    public UUID getConsumerId() {
         return consumerId;
     }
 
-    public void setConsumerId(String consumerId) {
+    public void setConsumerId(UUID consumerId) {
         this.consumerId = consumerId;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 

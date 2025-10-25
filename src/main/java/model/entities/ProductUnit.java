@@ -1,14 +1,17 @@
 package model.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
 import model.entities.enums.ProductUnitStatus;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
+import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 @Table(name = "product_units")
 public class ProductUnit implements Serializable {
@@ -17,38 +20,44 @@ public class ProductUnit implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
+    private UUID id;
 
-    @Column(unique = true, nullable = false)
+    @Column
     private String referenceNumber;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnore
-    @JoinColumn(name = "product_id", referencedColumnName = "id")
+    @Transient
     private Product product;
 
-    @ManyToMany(mappedBy = "units")
-    @JsonIgnore
-    private Set<Purchase> purchases;
+    @Column("product_id")
+    private UUID productId;
 
+    @Column("purchase_ids")
+    private Set<UUID> purchaseIds = new HashSet<>();
+
+    @Column("return_ids")
+    private Set<UUID> returnIds = new HashSet<>();
+
+    @Column
     private ProductUnitStatus status;
 
     public ProductUnit() {
     }
 
-    public ProductUnit(String id, String referenceNumber, Product product, ProductUnitStatus status) {
+    public ProductUnit(UUID id, String referenceNumber, Product product, UUID productId, Set<UUID> purchaseIds, Set<UUID> returnIds, ProductUnitStatus status) {
         this.id = id;
         this.referenceNumber = referenceNumber;
         this.product = product;
+        this.productId = productId;
+        this.purchaseIds = purchaseIds;
+        this.returnIds = returnIds;
         this.status = status;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -66,6 +75,30 @@ public class ProductUnit implements Serializable {
 
     public void setProduct(Product product) {
         this.product = product;
+    }
+
+    public UUID getProductId() {
+        return productId;
+    }
+
+    public void setProductId(UUID productId) {
+        this.productId = productId;
+    }
+
+    public Set<UUID> getPurchaseIds() {
+        return purchaseIds;
+    }
+
+    public void setPurchaseIds(Set<UUID> purchaseIds) {
+        this.purchaseIds = purchaseIds;
+    }
+
+    public Set<UUID> getReturnIds() {
+        return returnIds;
+    }
+
+    public void setReturnIds(Set<UUID> returnIds) {
+        this.returnIds = returnIds;
     }
 
     public ProductUnitStatus getStatus() {

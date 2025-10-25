@@ -3,29 +3,30 @@ package model.dto;
 import model.entities.enums.ProductUnitStatus;
 
 import java.util.Objects;
+import java.util.UUID;
 
 public class ProductUnitDTO {
 
-    private String id;
+    private UUID id;
     private String referenceNumber;
-    private String productId;
+    private ProductDTO product;
     private ProductUnitStatus status;
 
     public ProductUnitDTO() {
     }
 
-    public ProductUnitDTO(String id, String referenceNumber, String productId, ProductUnitStatus status) {
+    public ProductUnitDTO(UUID id, String referenceNumber, ProductDTO product, ProductUnitStatus status) {
         this.id = id;
         this.referenceNumber = referenceNumber;
-        this.productId = productId;
+        this.product = product;
         this.status = status;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
@@ -37,12 +38,12 @@ public class ProductUnitDTO {
         this.referenceNumber = referenceNumber;
     }
 
-    public String getProductId() {
-        return productId;
+    public ProductDTO getProduct() {
+        return product;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
+    public void setProduct(ProductDTO product) {
+        this.product = product;
     }
 
     public ProductUnitStatus getStatus() {

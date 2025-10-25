@@ -1,16 +1,17 @@
 package model.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.relational.core.mapping.Column;
-import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 @Table(name = "purchases")
 public class Purchase implements Serializable {
@@ -19,47 +20,51 @@ public class Purchase implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    private String id;
+    private UUID id;
+
+    @Transient
+    private Consumer consumer;
 
     @Column("consumer_id")
-    private String consumerId;
+    private UUID consumerId;
 
-    @MappedCollection(idColumn = "purchase_id", keyColumn = "unit_id")
-    @JsonIgnore
-    @org.springframework.data.annotation.Transient
-    private Set<ProductUnit> units;
+    @Transient
+    private Set<ProductUnit> units = new HashSet<>();
 
-    private Instant instant;
+    private LocalDateTime instant;
 
     public Purchase() {
     }
 
-    public Purchase(String id, String consumerId, Instant instant) {
+    public Purchase(UUID id, Consumer consumer, UUID consumerId, Set<ProductUnit> units, LocalDateTime instant) {
         this.id = id;
-        this.consumerId = consumerId;
-        this.instant = instant;
-    }
-
-    public Purchase(String id, String consumerId, Set<ProductUnit> units, Instant instant) {
-        this.id = id;
+        this.consumer = consumer;
         this.consumerId = consumerId;
         this.units = units;
         this.instant = instant;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getConsumerId() {
+    public Consumer getConsumer() {
+        return consumer;
+    }
+
+    public void setConsumer(Consumer consumer) {
+        this.consumer = consumer;
+    }
+
+    public UUID getConsumerId() {
         return consumerId;
     }
 
-    public void setConsumerId(String consumerId) {
+    public void setConsumerId(UUID consumerId) {
         this.consumerId = consumerId;
     }
 
@@ -71,11 +76,11 @@ public class Purchase implements Serializable {
         this.units = units;
     }
 
-    public Instant getInstant() {
+    public LocalDateTime getInstant() {
         return instant;
     }
 
-    public void setInstant(Instant instant) {
+    public void setInstant(LocalDateTime instant) {
         this.instant = instant;
     }
 
