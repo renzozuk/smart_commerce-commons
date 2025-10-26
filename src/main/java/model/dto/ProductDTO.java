@@ -12,8 +12,8 @@ public class ProductDTO {
     private String name;
     private String description;
     private BigDecimal price;
-    private Set<ProductUnitDTO> units;
-    private Set<ViewDTO> views;
+    private Set<ProductUnitResponse> units;
+    private Set<ViewResponse> views;
 
     public ProductDTO() {
     }
@@ -27,7 +27,7 @@ public class ProductDTO {
         this.views = new HashSet<>();
     }
 
-    public ProductDTO(UUID id, String name, String description, BigDecimal price, Set<ProductUnitDTO> units, Set<ViewDTO> views) {
+    public ProductDTO(UUID id, String name, String description, BigDecimal price, Set<ProductUnitResponse> units, Set<ViewResponse> views) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -68,19 +68,19 @@ public class ProductDTO {
         this.price = price;
     }
 
-    public Set<ProductUnitDTO> getUnits() {
+    public Set<ProductUnitResponse> getUnits() {
         return units;
     }
 
-    public void setUnits(Set<ProductUnitDTO> units) {
+    public void setUnits(Set<ProductUnitResponse> units) {
         this.units = units;
     }
 
-    public Set<ViewDTO> getViews() {
+    public Set<ViewResponse> getViews() {
         return views;
     }
 
-    public void setViews(Set<ViewDTO> views) {
+    public void setViews(Set<ViewResponse> views) {
         this.views = views;
     }
 

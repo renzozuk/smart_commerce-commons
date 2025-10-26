@@ -4,17 +4,17 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
-public class ViewDTO {
+public class ViewResponse {
 
     private UUID id;
     private ProductDTO product;
     private ConsumerDTO consumer;
     private LocalDateTime instant;
 
-    public ViewDTO() {
+    public ViewResponse() {
     }
 
-    public ViewDTO(UUID id, ProductDTO product, ConsumerDTO consumer, LocalDateTime instant) {
+    public ViewResponse(UUID id, ProductDTO product, ConsumerDTO consumer, LocalDateTime instant) {
         this.id = id;
         this.product = product;
         this.consumer = consumer;
@@ -56,8 +56,8 @@ public class ViewDTO {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof ViewDTO viewDTO)) return false;
-        return Objects.equals(id, viewDTO.id);
+        if (!(o instanceof ViewResponse viewResponse)) return false;
+        return Objects.equals(id, viewResponse.id);
     }
 
     @Override

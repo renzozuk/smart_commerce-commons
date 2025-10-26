@@ -36,13 +36,14 @@ public class ModelMapperConfig {
                 .addMapping(ProductDTO::getDescription, Product::setDescription)
                 .addMapping(ProductDTO::getPrice, Product::setPrice);
 
-        modelMapper.createTypeMap(ProductUnit.class, ProductUnitDTO.class)
-                .addMapping(ProductUnit::getId, ProductUnitDTO::setId)
-                .addMapping(ProductUnit::getStatus, ProductUnitDTO::setStatus);
+        modelMapper.createTypeMap(ProductUnit.class, ProductUnitResponse.class)
+                .addMapping(ProductUnit::getId, ProductUnitResponse::setId);
 
-        modelMapper.createTypeMap(ProductUnitDTO.class, ProductUnit.class)
-                .addMapping(ProductUnitDTO::getId, ProductUnit::setId)
-                .addMapping(ProductUnitDTO::getStatus, ProductUnit::setStatus);
+        modelMapper.createTypeMap(ProductUnitPostRequest.class, ProductUnit.class)
+                .addMapping(ProductUnitPostRequest::getId, ProductUnit::setId);
+
+        modelMapper.createTypeMap(ProductUnitUpdateRequest.class, ProductUnit.class)
+                .addMapping(ProductUnitUpdateRequest::getId, ProductUnit::setId);
 
         modelMapper.createTypeMap(Purchase.class, PurchaseResponse.class)
                 .addMapping(Purchase::getId, PurchaseResponse::setId)
@@ -69,13 +70,13 @@ public class ModelMapperConfig {
         modelMapper.createTypeMap(ReturnUpdateRequest.class, Return.class)
                 .addMapping(ReturnUpdateRequest::getId, Return::setId);
 
-        modelMapper.createTypeMap(View.class, ViewDTO.class)
-                .addMapping(View::getId, ViewDTO::setId)
-                .addMapping(View::getInstant, ViewDTO::setInstant);
+        modelMapper.createTypeMap(View.class, ViewResponse.class)
+                .addMapping(View::getId, ViewResponse::setId)
+                .addMapping(View::getInstant, ViewResponse::setInstant);
 
-        modelMapper.createTypeMap(ViewDTO.class, View.class)
-                .addMapping(ViewDTO::getId, View::setId)
-                .addMapping(ViewDTO::getInstant, View::setInstant);
+        modelMapper.createTypeMap(ViewResponse.class, View.class)
+                .addMapping(ViewResponse::getId, View::setId)
+                .addMapping(ViewResponse::getInstant, View::setInstant);
 
         return modelMapper;
     }

@@ -2,7 +2,6 @@ package model.dto;
 
 import model.entities.Consumer;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
@@ -13,13 +12,13 @@ public class PurchaseResponse {
 
     private UUID id;
     private Consumer consumer;
-    private Set<ProductUnitDTO> units = new HashSet<>();
+    private Set<ProductUnitResponse> units = new HashSet<>();
     private LocalDateTime instant;
 
     public PurchaseResponse() {
     }
 
-    public PurchaseResponse(UUID id, Consumer consumer, Set<ProductUnitDTO> units, LocalDateTime instant) {
+    public PurchaseResponse(UUID id, Consumer consumer, Set<ProductUnitResponse> units, LocalDateTime instant) {
         this.id = id;
         this.consumer = consumer;
         this.units = units;
@@ -42,11 +41,11 @@ public class PurchaseResponse {
         this.consumer = consumer;
     }
 
-    public Set<ProductUnitDTO> getUnits() {
+    public Set<ProductUnitResponse> getUnits() {
         return units;
     }
 
-    public void setUnits(Set<ProductUnitDTO> units) {
+    public void setUnits(Set<ProductUnitResponse> units) {
         this.units = units;
     }
 

@@ -10,14 +10,14 @@ public class ReturnResponse {
 
     private UUID id;
     private UUID consumerId;
-    private Set<ProductUnitDTO> units = new HashSet<>();
+    private Set<ProductUnitResponse> units = new HashSet<>();
     private String reason;
     private LocalDateTime instant;
 
     public ReturnResponse() {
     }
 
-    public ReturnResponse(UUID id, UUID consumerId, Set<ProductUnitDTO> units, String reason, LocalDateTime instant) {
+    public ReturnResponse(UUID id, UUID consumerId, Set<ProductUnitResponse> units, String reason, LocalDateTime instant) {
         this.id = id;
         this.consumerId = consumerId;
         this.units = units;
@@ -41,11 +41,11 @@ public class ReturnResponse {
         this.consumerId = consumerId;
     }
 
-    public Set<ProductUnitDTO> getUnits() {
+    public Set<ProductUnitResponse> getUnits() {
         return units;
     }
 
-    public void setUnits(Set<ProductUnitDTO> units) {
+    public void setUnits(Set<ProductUnitResponse> units) {
         this.units = units;
     }
 

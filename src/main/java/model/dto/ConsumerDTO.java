@@ -15,7 +15,7 @@ public class ConsumerDTO {
 
     private Set<PurchaseResponse> purchases;
     private Set<ReturnResponse> returns;
-    private Set<ViewDTO> views;
+    private Set<ViewResponse> views;
 
     public ConsumerDTO() {
     }
@@ -31,7 +31,7 @@ public class ConsumerDTO {
         this.views = new HashSet<>();
     }
 
-    public ConsumerDTO(UUID id, String name, LocalDate dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewDTO> views) {
+    public ConsumerDTO(UUID id, String name, LocalDate dateOfBirth, Gender gender, String countryCode, Set<PurchaseResponse> purchases, Set<ReturnResponse> returns, Set<ViewResponse> views) {
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
@@ -98,11 +98,11 @@ public class ConsumerDTO {
         this.returns = returns;
     }
 
-    public Set<ViewDTO> getViews() {
+    public Set<ViewResponse> getViews() {
         return views;
     }
 
-    public void setViews(Set<ViewDTO> views) {
+    public void setViews(Set<ViewResponse> views) {
         this.views = views;
     }
 

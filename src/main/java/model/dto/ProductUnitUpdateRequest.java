@@ -5,20 +5,18 @@ import model.entities.enums.ProductUnitStatus;
 import java.util.Objects;
 import java.util.UUID;
 
-public class ProductUnitDTO {
+public class ProductUnitUpdateRequest {
 
     private UUID id;
     private String referenceNumber;
-    private ProductDTO product;
     private ProductUnitStatus status;
 
-    public ProductUnitDTO() {
+    public ProductUnitUpdateRequest() {
     }
 
-    public ProductUnitDTO(UUID id, String referenceNumber, ProductDTO product, ProductUnitStatus status) {
+    public ProductUnitUpdateRequest(UUID id, String referenceNumber, ProductUnitStatus status) {
         this.id = id;
         this.referenceNumber = referenceNumber;
-        this.product = product;
         this.status = status;
     }
 
@@ -38,14 +36,6 @@ public class ProductUnitDTO {
         this.referenceNumber = referenceNumber;
     }
 
-    public ProductDTO getProduct() {
-        return product;
-    }
-
-    public void setProduct(ProductDTO product) {
-        this.product = product;
-    }
-
     public ProductUnitStatus getStatus() {
         return status;
     }
@@ -57,7 +47,7 @@ public class ProductUnitDTO {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof ProductUnitDTO that)) return false;
+        if (!(o instanceof ProductUnitUpdateRequest that)) return false;
         return Objects.equals(id, that.id);
     }
 
