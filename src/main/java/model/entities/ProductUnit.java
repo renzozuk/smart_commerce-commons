@@ -8,9 +8,7 @@ import org.springframework.data.relational.core.mapping.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 import java.util.UUID;
 
 @Table(name = "product_units")
@@ -31,25 +29,17 @@ public class ProductUnit implements Serializable {
     @Column("product_id")
     private UUID productId;
 
-    @Column("purchase_ids")
-    private Set<UUID> purchaseIds = new HashSet<>();
-
-    @Column("return_ids")
-    private Set<UUID> returnIds = new HashSet<>();
-
     @Column
     private ProductUnitStatus status;
 
     public ProductUnit() {
     }
 
-    public ProductUnit(UUID id, String referenceNumber, Product product, UUID productId, Set<UUID> purchaseIds, Set<UUID> returnIds, ProductUnitStatus status) {
+    public ProductUnit(UUID id, String referenceNumber, Product product, UUID productId, ProductUnitStatus status) {
         this.id = id;
         this.referenceNumber = referenceNumber;
         this.product = product;
         this.productId = productId;
-        this.purchaseIds = purchaseIds;
-        this.returnIds = returnIds;
         this.status = status;
     }
 
@@ -83,22 +73,6 @@ public class ProductUnit implements Serializable {
 
     public void setProductId(UUID productId) {
         this.productId = productId;
-    }
-
-    public Set<UUID> getPurchaseIds() {
-        return purchaseIds;
-    }
-
-    public void setPurchaseIds(Set<UUID> purchaseIds) {
-        this.purchaseIds = purchaseIds;
-    }
-
-    public Set<UUID> getReturnIds() {
-        return returnIds;
-    }
-
-    public void setReturnIds(Set<UUID> returnIds) {
-        this.returnIds = returnIds;
     }
 
     public ProductUnitStatus getStatus() {
