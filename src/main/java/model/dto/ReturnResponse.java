@@ -9,7 +9,7 @@ import java.util.UUID;
 public class ReturnResponse {
 
     private UUID id;
-    private UUID consumerId;
+    private ConsumerDTO consumer;
     private Set<ProductUnitResponse> units = new HashSet<>();
     private String reason;
     private LocalDateTime instant;
@@ -17,9 +17,9 @@ public class ReturnResponse {
     public ReturnResponse() {
     }
 
-    public ReturnResponse(UUID id, UUID consumerId, Set<ProductUnitResponse> units, String reason, LocalDateTime instant) {
+    public ReturnResponse(UUID id, ConsumerDTO consumer, Set<ProductUnitResponse> units, String reason, LocalDateTime instant) {
         this.id = id;
-        this.consumerId = consumerId;
+        this.consumer = consumer;
         this.units = units;
         this.reason = reason;
         this.instant = instant;
@@ -33,12 +33,12 @@ public class ReturnResponse {
         this.id = id;
     }
 
-    public UUID getConsumerId() {
-        return consumerId;
+    public ConsumerDTO getConsumer() {
+        return consumer;
     }
 
-    public void setConsumerId(UUID consumerId) {
-        this.consumerId = consumerId;
+    public void setConsumer(ConsumerDTO consumer) {
+        this.consumer = consumer;
     }
 
     public Set<ProductUnitResponse> getUnits() {

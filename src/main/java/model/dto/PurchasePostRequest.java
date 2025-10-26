@@ -9,14 +9,16 @@ import java.util.UUID;
 public class PurchasePostRequest {
 
     private UUID id;
+    private UUID consumerId;
     private Set<UUID> unitsIds = new HashSet<>();
     private LocalDateTime instant;
 
     public PurchasePostRequest() {
     }
 
-    public PurchasePostRequest(UUID id, Set<UUID> unitsIds, LocalDateTime instant) {
+    public PurchasePostRequest(UUID id, UUID consumerId, Set<UUID> unitsIds, LocalDateTime instant) {
         this.id = id;
+        this.consumerId = consumerId;
         this.unitsIds = unitsIds;
         this.instant = instant;
     }
@@ -27,6 +29,14 @@ public class PurchasePostRequest {
 
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    public UUID getConsumerId() {
+        return consumerId;
+    }
+
+    public void setConsumerId(UUID consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Set<UUID> getUnitsIds() {

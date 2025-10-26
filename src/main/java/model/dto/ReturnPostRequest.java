@@ -1,6 +1,5 @@
 package model.dto;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
@@ -10,15 +9,17 @@ import java.util.UUID;
 public class ReturnPostRequest {
 
     private UUID id;
-    private Set<UUID> unitsIds;
+    private UUID consumerId;
+    private Set<UUID> unitsIds = new HashSet<>();
     private String reason;
     private LocalDateTime instant;
 
     public ReturnPostRequest() {
     }
 
-    public ReturnPostRequest(UUID id, Set<UUID> unitsIds, String reason, LocalDateTime instant) {
+    public ReturnPostRequest(UUID id, UUID consumerId, Set<UUID> unitsIds, String reason, LocalDateTime instant) {
         this.id = id;
+        this.consumerId = consumerId;
         this.unitsIds = unitsIds;
         this.reason = reason;
         this.instant = instant;
@@ -30,6 +31,14 @@ public class ReturnPostRequest {
 
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    public UUID getConsumerId() {
+        return consumerId;
+    }
+
+    public void setConsumerId(UUID consumerId) {
+        this.consumerId = consumerId;
     }
 
     public Set<UUID> getUnitsIds() {
