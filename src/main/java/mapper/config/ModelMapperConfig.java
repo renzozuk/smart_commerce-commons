@@ -17,12 +17,10 @@ public class ModelMapperConfig {
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
 
         modelMapper.createTypeMap(Consumer.class, ConsumerDTO.class)
-                .addMapping(Consumer::getId, ConsumerDTO::setId)
-                .addMapping(Consumer::getName, ConsumerDTO::setName);
+                .addMapping(Consumer::getId, ConsumerDTO::setId);
 
         modelMapper.createTypeMap(ConsumerDTO.class, Consumer.class)
-                .addMapping(ConsumerDTO::getId, Consumer::setId)
-                .addMapping(ConsumerDTO::getName, Consumer::setName);
+                .addMapping(ConsumerDTO::getId, Consumer::setId);
 
         modelMapper.createTypeMap(Product.class, ProductDTO.class)
                 .addMapping(Product::getId, ProductDTO::setId)
@@ -47,7 +45,7 @@ public class ModelMapperConfig {
 
         modelMapper.createTypeMap(Purchase.class, PurchaseResponse.class)
                 .addMapping(Purchase::getId, PurchaseResponse::setId)
-                .addMapping(Purchase::getConsumer, PurchaseResponse::setConsumer)
+//                .addMapping(Purchase::getConsumer, PurchaseResponse::setConsumer)
                 .addMapping(Purchase::getUnits, PurchaseResponse::setUnits)
                 .addMapping(Purchase::getInstant, PurchaseResponse::setInstant);
 
@@ -59,7 +57,7 @@ public class ModelMapperConfig {
 
         modelMapper.createTypeMap(Return.class, ReturnResponse.class)
                 .addMapping(Return::getId, ReturnResponse::setId)
-                .addMapping(Return::getConsumerId, ReturnResponse::setConsumerId)
+//                .addMapping(Return::getConsumer, ReturnResponse::setConsumer)
                 .addMapping(Return::getUnits, ReturnResponse::setUnits)
                 .addMapping(Return::getReason, ReturnResponse::setReason)
                 .addMapping(Return::getInstant, ReturnResponse::setInstant);
